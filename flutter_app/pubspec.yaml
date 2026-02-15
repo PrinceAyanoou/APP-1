@@ -1,0 +1,23 @@
+name: app_1_flutter
+description: APP-1 — gestion des demandes de stage (MVP)
+version: 0.1.0
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^2.3.6
+  dio: ^5.3.2
+  flutter_dotenv: ^5.0.2
+  shared_preferences: ^2.2.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  assets:
+    - .env

@@ -1,0 +1,44 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int       @id @default(autoincrement())
+  email     String    @unique
+  password  String
+  role      String    @default("USER")
+  profile   Profile?
+  createdAt DateTime  @default(now())
+  applications Application[]
+}
+
+model Profile {
+  id            Int     @id @default(autoincrement())
+  userId        Int     @unique
+  firstName     String?
+  lastName      String?
+  phone         String?
+  academic      String?
+  institution   String?
+  professional  String?
+  experience    String?
+  updatedAt     DateTime @updatedAt
+  user          User    @relation(fields: [userId], references: [id])
+}
+
+model Application {
+  id          Int      @id @default(autoincrement())
+  title       String
+  type        String
+  message     String?
+  status      String   @default("PENDING")
+  applicantId Int
+  createdAt   DateTime  @default(now())
+  applicant   User      @relation(fields: [applicantId], references: [id])
+}
+
